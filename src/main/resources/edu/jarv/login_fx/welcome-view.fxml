@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.jarv.login_fx.JugadoresController"
+           prefHeight="600.0" prefWidth="800.0">
+    <BorderPane>
+        <center>
+    <TableView fx:id="tablaJugadores">
+       <columns>
+           <TableColumn fx:id="colId" text="Id"/>
+           <TableColumn fx:id="colName" text="Nombre"/>
+           <TableColumn fx:id="colSurname" text="Apellido"/>
+           <TableColumn fx:id="colNickname" text="Apodo"/>
+           <TableColumn fx:id="colCountry" text="Nacionalidad"/>
+           <TableColumn fx:id="colBirthdate" text="Fecha de nacimiento"/>
+           <TableColumn fx:id="colGameType" text="Tipo de juego"/>
+       </columns>
+        <BorderPane.margin>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </BorderPane.margin>
+    </TableView>
+        </center>
+        <right>
+<VBox alignment="TOP_CENTER" spacing="10">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+    <Label text="DATOS DEL JUGADOR" textAlignment="CENTER"/>
+    <Label fx:id="idLabel" text="Id"/>
+    <Label fx:id="nameLabel" text="Nombre"/>
+    <TextField fx:id="nameField" promptText="Nombre del jugador"/>
+    <Label fx:id="surnameLabel" text="Apellido"/>
+    <TextField fx:id="surnameField" promptText="Apellido del jugador"/>
+    <Label fx:id="nicknameLabel" text="Apodo del jugador:"/>
+    <TextField fx:id="nicknameField" promptText="Apodo del jugador"/>
+    <Label fx:id="countryLabel" text="Nacionalidad"/>
+    <TextField fx:id="countryField" promptText="Nacionalidad del jugador"/>
+    <Label fx:id="birthdateLabel" text="Fecha de nacimiento"/>
+    <DatePicker fx:id="birthdatePicker"/>
+    <Label fx:id="gameTypeLabel" text="Tipo de juego"/>
+    <ComboBox fx:id="gameTypeComboBox" promptText="Estilo de juego"/>
+<HBox spacing="5">
+    <Button fx:id="crear" text="Crear" onAction="#anhadirJugador">Crear Jugador</Button>
+    <Button fx:id="modificar" text="Modificar" onAction="#modificarJugador">Modificar Jugador</Button>
+    <Button fx:id="eliminar" text="Eliminar" onAction="#eliminarJugador">Eliminar Jugador</Button>
+</HBox>
+    <HBox spacing="5" alignment="CENTER">
+    <Button fx:id="resetFields" text="Resetear Campos" onAction="#resetFields">Resetear campos</Button>
+    <Button fx:id="back" text="Salir" onAction="#volver">Salir</Button>
+    </HBox>
+</VBox>
+        </right>
+    </BorderPane>
+</StackPane>
